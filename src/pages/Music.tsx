@@ -1,6 +1,6 @@
 import { AppLayout } from "../components/layout/AppLayout";
 import { GlassCard } from "../components/ui/GlassCard";
-import { Heart, Pause, Play, Search, SkipBack, SkipForward, Volume2 } from "lucide-react";
+import { Heart, Pause, Play, Search, SkipBack, SkipForward } from "lucide-react";
 import { useMemo, useState } from "react";
 
 const TRACKS = [

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, ReactNode } from "react";
 import { api, ApiError } from "./api";
 
 export interface User {
@@ -65,7 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ token: res.token }));
   }
 
-  async function login(email: string, password: string) {
+  const login = useCallback(async (email: string, password: string) => {
     setError(null);
     try {
       const res = await api.post<AuthResponse>("/api/auth/login", { email, password });
@@ -74,9 +74,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setError(e instanceof ApiError ? e.message : "Something went wrong. Try again.");
       throw e;
     }
-  }
+  }, []);
 
-  async function register(username: string, email: string, password: string) {
+  const register = useCallback(async (username: string, email: string, password: string) => {
     setError(null);
     try {
       const res = await api.post<AuthResponse>("/api/auth/register", { username, email, password });
@@ -85,17 +85,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setError(e instanceof ApiError ? e.message : "Something went wrong. Try again.");
       throw e;
     }
-  }
+  }, []);
 
-  function logout() {
+  const logout = useCallback(() => {
     setUser(null);
     setToken(null);
     localStorage.removeItem(STORAGE_KEY);
-  }
+  }, []);
+  const clearError = useCallback(() => setError(null), []);
 
   const value = useMemo(
-    () => ({ user, token, loading, error, login, register, logout, clearError: () => setError(null) }),
-    [user, token, loading, error]
+    () => ({ user, token, loading, error, login, register, logout, clearError }),
+    [user, token, loading, error, login, register, logout, clearError]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

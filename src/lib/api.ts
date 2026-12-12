@@ -1,7 +1,4 @@
-// Central API client. All requests go to the Cloudflare Worker.
-// Set VITE_API_URL in a .env file (see .env.example) to point at your
-// deployed worker, e.g. https://api.otakupulse.com or the local
-// `wrangler dev` URL during development.
+// Set VITE_API_URL in a root .env.local file to point at a compatible API.
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8787";
 
