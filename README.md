@@ -7,6 +7,10 @@ The app includes a shared design system and navigation, authentication screens,
 a dashboard, and dedicated anime, manga, and music pages. Several other routes
 remain placeholders.
 
+The music page streams openly licensed files from Wikimedia Commons directly
+in the browser and displays track attribution and license information. It
+does not provide commercial anime soundtracks.
+
 ## Stack
 
 | Layer          | Technology                                  |
