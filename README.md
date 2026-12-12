@@ -13,6 +13,7 @@ remain placeholders.
 | -------------- | -------------------------------------------- |
 | Frontend       | React + TypeScript + Vite + Tailwind CSS     |
 | Hosting        | GitHub Pages (custom domain supported)       |
+| Authentication | Firebase Authentication (email/password)     |
 | API            | External service configured through `VITE_API_URL` |
 
 ## Project structure
@@ -55,17 +56,18 @@ npm install
 npm run dev                        # http://localhost:5173
 ```
 
-The API client defaults to `http://localhost:8787`. Set `VITE_API_URL` in a
-root `.env.local` file to point at a running API. Backend source is not
-currently included in this repository.
+Email/password accounts use Firebase Authentication. Enable that provider
+and add the deployed domain to Firebase's authorized domains. The API client
+defaults to `http://localhost:8787`; set `VITE_API_URL` in a root `.env.local`
+file to point at a running API for persistent catalogs, tracking, and other
+account data. Backend source is not currently included in this repository.
 
 ## What's implemented in Phase 1
 
 - Full routing shell for all 17 pages with desktop sidebar + mobile bottom
   navigation.
-- Email/password registration and login screens with protected routes. These
-  API-dependent flows need a compatible API service configured via
-  `VITE_API_URL`.
+- Email/password registration and login through Firebase Authentication with
+  protected routes.
 - Dashboard with XP/level display, recent activity, and recommendations
   (sample data — wires up to real tracking APIs in Phase 2).
 - Anime discovery, manga discovery, and music-listening interfaces.

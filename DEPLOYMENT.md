@@ -13,16 +13,25 @@ configuring the API URL.
 ## 2. Frontend API URL
 
 The frontend defaults to `http://localhost:8787`. To use another compatible
-API during development, create `.env.local` in the repository root:
+API for app data during development, create `.env.local` in the repository root:
 
 ```env
 VITE_API_URL=https://your-api.example.com
 ```
 
-The API service is not included in this repository. API-dependent features
-require an external compatible service.
+Persistent tracking and other app-data APIs are not included in this repository
+and require an external compatible service.
 
-## 3. GitHub Pages hosting
+## 3. Firebase Authentication
+
+Email/password authentication uses the Firebase web app configuration in
+`src/lib/firebase.ts`. In Firebase Console, enable **Authentication →
+Sign-in method → Email/Password** and add your production domain under
+**Authentication → Settings → Authorized domains**. The Firebase web API key
+is public client configuration; protect data with Firebase security rules and
+restrict the key to your domains where appropriate.
+
+## 4. GitHub Pages hosting
 
 ### Option A — custom domain (recommended, e.g. `otakupulse.com`)
 
@@ -51,7 +60,7 @@ require an external compatible service.
 
 ---
 
-## 4. Verify
+## 5. Verify
 
 1. Run `npm run build` and confirm `dist/` is generated.
 2. Visit the Pages URL and verify direct routes load after refresh.
