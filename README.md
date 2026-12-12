@@ -45,7 +45,7 @@ otaku-pulse/
 ## Local development
 
 See [DEPLOYMENT.md](./DEPLOYMENT.md) for frontend build and GitHub Pages
-configuration.
+configuration. Pushes to `main` deploy the built site through GitHub Actions.
 
 Quick start:
 

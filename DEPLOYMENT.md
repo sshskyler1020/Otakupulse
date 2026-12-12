@@ -27,31 +27,27 @@ require an external compatible service.
 ### Option A — custom domain (recommended, e.g. `otakupulse.com`)
 
 1. In your repo: **Settings → Pages → Build and deployment → Source:
-   GitHub Actions**.
-2. Build from the repository root with `npm run build`, then configure a
-   Pages workflow to publish the generated `dist/` directory.
-3. Add a `public/CNAME` file containing just your domain:
-   ```
-   otakupulse.com
-   ```
-4. At your domain registrar / DNS provider, point the domain at GitHub
+   GitHub Actions**. The included workflow builds and publishes `dist/` on
+   each push to `main`.
+2. At your domain registrar / DNS provider, point the domain at GitHub
    Pages:
    - `A` records for the apex domain to GitHub's Pages IPs:
      `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
      `185.199.111.153`
    - or a `CNAME` record for a `www` subdomain to `<your-user>.github.io`
-5. In **Settings → Pages**, enter `otakupulse.com` as the custom domain and
+3. In **Settings → Pages**, enter your domain and
    enable **Enforce HTTPS** once it's verified.
-6. Leave `BASE_PATH` unset in the build workflow — a custom domain serves
+4. Leave `BASE_PATH` unset — a custom domain serves
    from the root, so the default `base: "/"` in `vite.config.ts` is
    correct.
 
 ### Option B — `github.io/<repo>` (no custom domain yet)
 
 1. Use **Settings → Pages → Source: GitHub Actions**.
-2. Set `BASE_PATH=/your-repo-name/` when running `npm run build` in your
-   Pages workflow, then publish the generated `dist/` directory. Your site
-   will be live at `https://<your-user>.github.io/<your-repo-name>/`.
+2. Set the `BASE_PATH` environment variable to `/<your-repo-name>/` in the
+   build step of `.github/workflows/deploy-pages.yml`.
+3. Your site will be live at
+   `https://<your-user>.github.io/<your-repo-name>/`.
 
 ---
 
