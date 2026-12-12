@@ -3,6 +3,7 @@ import {
   Clapperboard,
   BookOpen,
   Gamepad2,
+  Headphones,
   Trophy,
   Users,
   CalendarDays,
@@ -27,6 +28,11 @@ const FEATURES = [
     icon: Gamepad2,
     title: "One library for every platform",
     body: "PlayStation, Xbox, Steam, Epic, GOG — your whole backlog, finally in one place.",
+  },
+  {
+    icon: Headphones,
+    title: "Music for every obsession",
+    body: "Revisit opening themes, anime soundtracks, and the albums you have on repeat.",
   },
   {
     icon: Trophy,

@@ -35,7 +35,10 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   const data = isJson ? await res.json() : undefined;
 
   if (!res.ok) {
-    const message = (data && (data as any).error) || res.statusText;
+    const message =
+      data && typeof data === "object" && "error" in data && typeof data.error === "string"
+        ? data.error
+        : res.statusText;
     throw new ApiError(message, res.status);
   }
 

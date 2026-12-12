@@ -7,6 +7,7 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Anime from "./pages/Anime";
 import Manga from "./pages/Manga";
+import Music from "./pages/Music";
 import Games from "./pages/Games";
 import Trophies from "./pages/Trophies";
 import Library from "./pages/Library";
@@ -33,6 +34,7 @@ export default function App() {
       <Route path="/dashboard" element={withAuth(<Dashboard />)} />
       <Route path="/anime" element={withAuth(<Anime />)} />
       <Route path="/manga" element={withAuth(<Manga />)} />
+      <Route path="/music" element={withAuth(<Music />)} />
       <Route path="/games" element={withAuth(<Games />)} />
       <Route path="/trophies" element={withAuth(<Trophies />)} />
       <Route path="/library" element={withAuth(<Library />)} />
